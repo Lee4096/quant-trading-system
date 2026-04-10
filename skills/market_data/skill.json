@@ -1,0 +1,5 @@
+{
+  "name": "market_data",
+  "description": "获取股票历史行情和实时价格，支持雅虎财经数据源",
+  "tools": ["fetch_historical_data", "fetch_current_price"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "portfolio_optimizer",
+  "description": "使用均值-方差模型计算最优投资组合权重",
+  "tools": [
+    "optimize_mean_variance",
+    "optimize_risk_parity"
+  ]
+}

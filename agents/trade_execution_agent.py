@@ -1,34 +1,16 @@
 # agents/trade_execution_agent.py
 from google.adk.agents import Agent
-from google.adk.tools import FunctionTool
+from skills.order_generator.generate import generate_orders_tool
 
-def generate_orders(portfolio: dict, execution_type: str = "模拟") -> dict:
-    """根据投资组合方案生成交易订单"""
-    orders = []
-    for ticker, weight in portfolio.get("weights", {}).items():
-        orders.append({
-            "ticker": ticker,
-            "action": "买入",
-            "weight": f"{weight:.2%}",
-            "order_type": "市价单",
-            "status": "待执行" if execution_type == "模拟" else "已提交"
-        })
-    return {
-        "execution_type": execution_type,
-        "orders": orders,
-        "total_orders": len(orders)
-    }
-
-# ✅ 正确的工具创建方式：使用 .create() 方法
-generate_orders_tool = FunctionTool(generate_orders)
 
 def create_trade_execution_agent():
     return Agent(
         name="TradeExecutionAgent",
-        model="deepseek/deepseek-chat",  # ✅ 切换为 DeepSeek 模型
+        model="deepseek/deepseek-chat",
         instruction="""
-        你是一位交易员，负责将最终的投资决策转化为可执行的交易订单。
-        输出一份清晰的订单列表，包括股票代码、操作方向、权重和订单类型。
+        你负责将最终的投资组合权重转化为可执行的交易订单。
+        调用 order_generator 工具生成订单列表，并注明执行类型（模拟/实盘）。
+        输出清晰的订单列表供用户确认。
         """,
         tools=[generate_orders_tool],
         description="将最终的投资决策转化为交易订单"

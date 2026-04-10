@@ -1,0 +1,9 @@
+{
+  "name": "risk_metrics",
+  "description": "计算投资组合的风险指标：VaR、CVaR、最大回撤、夏普比率",
+  "tools": [
+    "calculate_var",
+    "calculate_max_drawdown",
+    "calculate_sharpe"
+  ]
+}

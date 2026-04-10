@@ -1,38 +1,19 @@
 # agents/risk_monitoring_agent.py
-import numpy as np
 from google.adk.agents import Agent
-from google.adk.tools import FunctionTool
+from skills.risk_metrics.calculate import calculate_var_tool, calculate_max_drawdown_tool, calculate_sharpe_tool
 
-def calculate_risk_metrics(portfolio: dict, confidence_level: float = 0.95) -> dict:
-    """计算投资组合的风险指标（VaR、最大回撤等）"""
-    weights = list(portfolio.get("weights", {}).values())
-    if not weights:
-        return {"error": "投资组合权重为空"}
-
-    portfolio_value = 100000
-    var = portfolio_value * np.random.uniform(0.01, 0.05)
-    max_drawdown = np.random.uniform(0.05, 0.20)
-
-    return {
-        "portfolio_value": portfolio_value,
-        "VaR_95": round(var, 2),
-        "max_drawdown": f"{max_drawdown:.2%}",
-        "risk_level": "中等" if max_drawdown < 0.15 else "高",
-        "compliance_check": "通过" if max_drawdown < 0.20 else "不通过"
-    }
-
-# ✅ 正确的工具创建方式
-calculate_risk_metrics_tool = FunctionTool(calculate_risk_metrics)
 
 def create_risk_monitoring_agent():
     return Agent(
         name="RiskMonitoringAgent",
-        model="deepseek/deepseek-chat",  # ✅ 切换为 DeepSeek 模型
+        model="deepseek/deepseek-chat",
         instruction="""
-        你是一位风险管理专家。你的任务是评估投资组合的风险水平。
-        计算 VaR、最大回撤等指标，并检查是否违反合规限制。
-        如果风险过高，请提出降低风险的建议。
+        你是风险管理专家。请对投资组合进行风险评估：
+        1. 获取组合的历史收益序列。
+        2. 调用风险指标工具计算 VaR (95%置信)、最大回撤、年化夏普比率。
+        3. 根据指标判断风险等级（低/中/高），并检查是否违反预设风控限制（例如最大回撤不超过20%）。
+        如果风险过高，请提出降低风险的具体建议。
         """,
-        tools=[calculate_risk_metrics_tool],
-        description="计算 VaR、检查合规限制，做出风控裁决"
+        tools=[calculate_var_tool, calculate_max_drawdown_tool, calculate_sharpe_tool],
+        description="计算 VaR、最大回撤、夏普比率，做出风控裁决"
     )

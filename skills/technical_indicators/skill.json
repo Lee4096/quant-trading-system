@@ -1,0 +1,10 @@
+{
+  "name": "technical_indicators",
+  "description": "计算常用技术指标：SMA、RSI、MACD、布林带等",
+  "tools": [
+    "compute_sma",
+    "compute_rsi",
+    "compute_macd",
+    "compute_bollinger"
+  ]
+}
