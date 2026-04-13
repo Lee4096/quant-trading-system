@@ -1,7 +1,0 @@
-{
-  "name": "fundamental_analysis",
-  "description": "获取公司基本面信息，如行业、市值、网站等",
-  "tools": [
-    "analyze_fundamentals"
-  ]
-}

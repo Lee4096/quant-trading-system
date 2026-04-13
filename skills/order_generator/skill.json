@@ -1,7 +1,0 @@
-{
-  "name": "order_generator",
-  "description": "根据投资组合权重生成交易订单",
-  "tools": [
-    "generate_orders_from_weights"
-  ]
-}

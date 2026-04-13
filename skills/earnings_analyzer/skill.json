@@ -1,7 +1,0 @@
-{
-  "name": "earnings_analyzer",
-  "description": "分析上市公司财报摘要，提取关键指标、亮点与风险",
-  "tools": [
-    "analyze_earnings"
-  ]
-}

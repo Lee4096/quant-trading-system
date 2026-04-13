@@ -1,7 +1,0 @@
-{
-  "name": "backtest_engine",
-  "description": "基于价格序列和交易信号进行向量化回测",
-  "tools": [
-    "run_backtest"
-  ]
-}

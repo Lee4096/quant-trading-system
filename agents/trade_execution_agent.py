@@ -1,6 +1,6 @@
 # agents/trade_execution_agent.py
 from google.adk.agents import Agent
-from skills.order_generator.generate import generate_orders_tool
+from tools.order_generator import generate_orders_tool
 
 
 def create_trade_execution_agent():
@@ -8,10 +8,12 @@ def create_trade_execution_agent():
         name="TradeExecutionAgent",
         model="deepseek/deepseek-chat",
         instruction="""
-        你负责将最终的投资组合权重转化为可执行的交易订单。
-        调用 order_generator 工具生成订单列表，并注明执行类型（模拟/实盘）。
-        输出清晰的订单列表供用户确认。
+        你是交易执行员。你必须严格遵循 `order_execution` Skill 中定义的流程。
+        Skill 流程摘要：
+        1. 接收最终权重和总资金。
+        2. 调用 generate_orders_from_weights 工具生成订单列表。
+        3. 输出清晰的订单清单。
         """,
         tools=[generate_orders_tool],
-        description="将最终的投资决策转化为交易订单"
+        description="将最终的投资决策转化为交易订单（遵循order_execution Skill）"
     )
