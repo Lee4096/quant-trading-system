@@ -1,0 +1,10 @@
+name: "进攻型策略"
+description: "趋势和动量为主，适合单边上涨市"
+factor_weights:
+  trend: 0.5
+  momentum: 0.4
+  quality: 0.1
+pass_threshold: 6
+risk_limits:
+  max_drawdown: 0.25
+  var_limit: 0.05

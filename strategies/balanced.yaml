@@ -1,0 +1,10 @@
+name: "均衡型策略"
+description: "各因子均衡配置"
+factor_weights:
+  trend: 0.4
+  momentum: 0.3
+  quality: 0.3
+pass_threshold: 6
+risk_limits:
+  max_drawdown: 0.20
+  var_limit: 0.04

@@ -4,3 +4,4 @@ from .security_selection_agent import create_security_selection_agent
 from .portfolio_strategy_agent import create_portfolio_strategy_agent
 from .risk_monitoring_agent import create_risk_monitoring_agent
 from .trade_execution_agent import create_trade_execution_agent
+from .backtest_agent import create_backtest_agent

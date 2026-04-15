@@ -1,0 +1,10 @@
+name: "防守型策略"
+description: "注重质量因子，降低趋势权重，适合震荡市或下跌市"
+factor_weights:
+  trend: 0.3
+  momentum: 0.2
+  quality: 0.5
+pass_threshold: 7
+risk_limits:
+  max_drawdown: 0.15
+  var_limit: 0.03
